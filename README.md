@@ -187,9 +187,19 @@ scripts/           validate-skills.py — frontmatter + language + link gate
 
 ## Crisp Lab
 
-Crisp Lab is a small research group working on one question: **what does engineering
-process look like when most of the team is made of agents and one human has to stay
-accountable for the result?**
+Crisp Lab is a **virtual organisation inside a product company** — no separate headcount,
+no separate building. Its members are the people already shipping the product.
+
+It plays two roles:
+
+- **A collection point.** Problems found in day-to-day development — a decision nobody can
+  cite three weeks later, a handoff that dropped a constraint, a rule that exists in two
+  versions — get written down here once, in a form the next project can reuse, instead of
+  being rediscovered at the same cost.
+- **A leverage point.** It sits between the product teams and the tooling, so a small change
+  in process here moves every project at once.
+
+The question it works on: **What does engineering process look like when most of the team is made of agents and one human has to stay accountable for the result?**
 
 We do not build agent frameworks. We build the boring layer around them — the handoff,
 the ledger, the rule set, the review — because that layer is where projects actually die.

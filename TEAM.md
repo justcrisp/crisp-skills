@@ -1,14 +1,33 @@
 # Crisp Lab
 
-> A small research group studying how humans and agent teams work together —
-> and publishing the process artifacts that survive contact with real work.
+> A virtual organisation inside a product company — the collection point for the problems
+> found in day-to-day development, and the leverage point the company leans on to build
+> products with AI.
 
-## What we work on
+## What Crisp Lab is
 
-One question, asked from several directions:
+Crisp Lab is **not** a separate research institute and **not** a consulting arm. It is a
+**virtual organisation**: no headcount of its own, no separate budget line, no building.
+Its members are the people already shipping the product.
 
-**When most of an engineering team is made of agents and one human stays accountable for
-the result, what does the process have to look like?**
+It exists because of one recurring pattern. Once a company starts building products with AI
+in the loop, the same class of problem keeps surfacing — a decision nobody can cite three
+weeks later, a handoff that quietly dropped the binding constraint, a rule that exists in
+two versions and the two disagree. Each instance is handled locally, competently, and then
+forgotten.
+
+**Crisp Lab is where that stops being local.** Problems found in day-to-day development are
+collected here, reduced to a pattern, and written down in a form the next project can reuse
+instead of rediscovering at the same cost.
+
+And because it sits between the product teams and the tooling, it is also the company's
+**leverage point**: a small change in process here moves every project at once. That is the
+argument for a virtual organisation rather than a department — it carries no delivery load,
+so it can afford to work on the thing that makes delivery cheaper.
+
+## The question
+
+> **What does engineering process look like when most of the team is made of agents and one human has to stay accountable for the result?**
 
 That question decomposes into things that are boring to talk about and decisive in
 practice:
@@ -36,11 +55,15 @@ Four commitments, and they are the same ones the skills encode:
 4. **Publish the failure, not just the fix.** The `references/pitfalls.md` files exist
    because a rule without its failure mode is a slogan.
 
-## Maintainers
+## Who holds what
+
+Crisp Lab has no separate roster — membership follows the product teams. What it does need
+is a named owner for the artifacts, because "everyone's lab" is how a collection point
+turns into an archive nobody reads.
 
 | Role | Who | Scope |
 |---|---|---|
-| Maintainer | *to be filled* | Release cadence, review of new skills, schema changes |
+| Lab owner | *to be filled* | Release cadence, review of new skills, schema changes |
 | Skill owners | *to be filled per skill* | Correctness of an individual skill's rules and scripts |
 
 > Handles are intentionally left blank in the initial release. If you are reading this on
