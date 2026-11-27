@@ -47,6 +47,7 @@ Human failings amplify it. They do not originate it.
 | Escalation is the default | Every boundary becomes a question to the owner | The rule set said *when not to ask* and never said *what you may decide* | [`role-bootstrap`](../skills/crisp-role-bootstrap/) + the `*-governance` skills |
 | Fiefdoms and overlapping mandates | Two roles quietly own one decision; nobody owns arbitration | The org chart was never written down, so it can never be reviewed | [`team-org-review`](../skills/crisp-team-org-review/) |
 | The same incident recurs | One class of failure every two weeks, handled well each time | Nothing collects signals across incidents | [`team-process-improve`](../skills/crisp-team-process-improve/) |
+| Work is reported, not verified | Every item comes back "done"; the record cannot say whether it reached the base branch | The claim and the artefact were never separated, so there was nothing to measure | [`team-execution-review`](../skills/crisp-team-execution-review/) |
 
 ### What agents make worse, and why that is useful
 
@@ -66,7 +67,7 @@ Those four make the structural causes *visible*. That is why this library exists
 team is a cheap, fast, honest stress test of an organisation's architecture, and the fixes
 that work on the agent team are the fixes that were always needed for the humans.
 
-The rest of this document is the evidence — six failures, in the order we hit them.
+The rest of this document is the evidence — seven failures, in the order we hit them.
 
 ## The problem this library was written against
 
@@ -80,7 +81,7 @@ feedback) working a single codebase across eleven milestones. Nothing in it was 
 in advance. Every rule was written *after* something went wrong, and the ones that
 survived are the ones that would have caught it.
 
-Six failures, in the order we hit them.
+Seven failures, in the order we hit them.
 
 ### 1. Context collapse
 
@@ -161,6 +162,28 @@ which is exactly the work nobody has time for while handling the incident.
 and an action catalogue that refuses to file an action without an owner and a close
 condition. See [`crisp-team-process-improve`](../skills/crisp-team-process-improve/).
 
+### 7. "Done" is a claim
+
+Every item comes back marked complete. The report is written in good faith, the criteria
+are listed, the boxes are ticked. Nobody lied — and nobody can tell, from the record,
+whether any of it reached the base branch.
+
+This is the failure that arrives last, because it needs the other six to be survivable
+first. Once handoffs work and decisions are recorded and rules can be cited, the remaining
+question is the only one that matters: **was any of this real?** And the record, built out
+of the team's own summaries, cannot answer it. A summary citing a summary is one claim
+written twice.
+
+The specific shape we hit: an item was reported merged, and the only commits carrying its
+id on the base branch were the acceptance report and a handover note. The implementation
+was on a branch nobody merged. It had been "complete" for four days.
+
+**What fixed it:** separating the claim from the artefact, and making "how well did we
+execute" a question with numbers attached — six dimensions scored from commits, reports and
+re-executed acceptance commands, never from the team's account of itself. The output is a
+finished document, because an assessment nobody can forward is an assessment nobody acts
+on. See [`crisp-team-execution-review`](../skills/crisp-team-execution-review/).
+
 ## Why these are skills and not a framework
 
 A framework would have to own the runtime, the message bus and the state store. Those are
@@ -175,7 +198,7 @@ one vendor's or five.
 
 - **Not a benchmark.** There is no controlled comparison here. These are rules that
   survived a real project, not rules proven better than alternatives.
-- **Not complete.** Ten skills cover six failure modes. Multi-agent projects have more,
+- **Not complete.** Eleven skills cover seven failure modes. Multi-agent projects have more,
   and the ones we have not hit are the ones we cannot yet write about.
 - **Not runtime-specific.** Where a capability is needed, the skill names the capability
   and gives a fallback. If your runtime lacks the capability, the fallback is the path.

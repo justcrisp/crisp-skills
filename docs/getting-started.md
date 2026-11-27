@@ -62,7 +62,8 @@ you can answer.
 
 ### Later — the team layer
 
-`crisp-governance-extractor`, `crisp-team-org-review` and `crisp-team-process-improve` are
+`crisp-governance-extractor`, `crisp-team-org-review`, `crisp-team-process-improve` and
+`crisp-team-execution-review` are
 for teams that already have logs worth mining and a chart worth reviewing. Running them on
 week one produces a beautiful report about a process that does not exist yet.
 
@@ -77,6 +78,7 @@ week one produces a beautiful report about a process that does not exist yet.
 | "May this role do X alone, or must it escalate?" | the role's `*-governance` skill |
 | The team's structure feels wrong but nobody can name why | `team-org-review` |
 | The same incident keeps recurring | `team-process-improve` |
+| "Did we actually execute the plan?" — and the answer has to survive a stranger checking it | `team-execution-review` |
 
 ## Common mistakes
 

@@ -4,13 +4,13 @@
 
 **A governance library for human–agent engineering teams.**
 
-Ten portable skills that keep a multi-agent project honest — decisions that stay traceable,
+Eleven portable skills that keep a multi-agent project honest — decisions that stay traceable,
 rules that can be cited, handoffs that don't lose the plot, and an owner whose attention
 is spent on judgement instead of housekeeping.
 
 [![validate](https://github.com/justcrisp/crisp-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/justcrisp/crisp-skills/actions/workflows/validate.yml)
 
-**10 skills** · **MIT licensed** · **Agent Skills format**
+**11 skills** · **MIT licensed** · **Agent Skills format**
 
 [Why](#why-this-exists) · [The library](#the-library) · [Who it's for](#who-this-is-for) · [Install](#install) · [Usage](#usage) · [Crisp Labs](#crisp-labs) · [Contributing](CONTRIBUTING.md)
 
@@ -32,6 +32,7 @@ before.
 | **The owner becomes the bottleneck** | Every small boundary turns into a question, and the one human in the loop spends their day answering things the written rules already answered. | [`role-bootstrap`](skills/crisp-role-bootstrap/) + the four `*-governance` skills |
 | **Invisible org design** | Roles overlap, nobody owns arbitration, and the team is re-organised by accident. | [`team-org-review`](skills/crisp-team-org-review/) |
 | **Process rot** | The same incident recurs every two weeks. Nothing in the process is capable of noticing. | [`team-process-improve`](skills/crisp-team-process-improve/) |
+| **"Done" is a claim** | Every item is marked complete in a report, and nobody can tell from the record whether any of it reached the base branch. | [`team-execution-review`](skills/crisp-team-execution-review/) |
 
 Every skill in this library was extracted from a real production run: one human owner,
 seven agent roles, eleven milestones, and a codebase that had to keep shipping while the
@@ -93,6 +94,7 @@ Full analysis and the symptom-to-skill mapping: [`docs/background.md`](docs/back
 |---|---|
 | **[crisp-team-org-review](skills/crisp-team-org-review/)** | Is this org chart sound? Five-dimension score, the single most fatal finding, then a dry-run of a real task through the roles |
 | **[crisp-team-process-improve](skills/crisp-team-process-improve/)** | Where is the process rotting? Reads work records against role definitions and proposes actions with an owner and a close condition |
+| **[crisp-team-execution-review](skills/crisp-team-execution-review/)** | Did we actually execute the plan? Six scored dimensions from artefacts, delivered as a finished document — verdict and optimisation summary on page one, detailed assessment and detailed recommendations after |
 
 ## Who this is for
 
@@ -179,7 +181,7 @@ Monthly    team-org-review        → is the chart still the one we designed
 ## Repository layout
 
 ```text
-skills/            the ten skills, each self-contained
+skills/            the eleven skills, each self-contained
 docs/              background, intent, architecture, getting started
 scripts/           validate-skills.py — frontmatter + language + link gate
 .github/           issue templates, CI that runs the validator
