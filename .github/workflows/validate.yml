@@ -1,0 +1,39 @@
+name: validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  skills:
+    name: Skill contract
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Validate every skill
+        run: python3 scripts/validate-skills.py
+
+      - name: Check Python syntax of bundled scripts
+        run: |
+          set -euo pipefail
+          found=0
+          while IFS= read -r f; do
+            found=1
+            python3 -m py_compile "$f"
+            echo "ok  $f"
+          done < <(find skills -name '*.py' -type f | sort)
+          if [ "$found" -eq 0 ]; then
+            echo "no bundled python scripts found"
+          fi

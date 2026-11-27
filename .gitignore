@@ -1,0 +1,28 @@
+# ── OS / editor ────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# ── Python ─────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# ── Skill runtime scratch ──────────────────────────────────────
+# Skills write intermediate artifacts to out/ and .run/ (inventory
+# snapshots, baselines, generated ledgers). Those are per-run, never
+# part of a release.
+out/
+.run/
+
+# ── Local pre-release material ─────────────────────────────────
+# Kept on disk, excluded from the published repository. These are
+# earlier drafts and unrelated experiments that predate this repo
+# layout; they are not part of the 1.0 release.
+/crisp-agent-handoff/
+/experience-extractor/
+/project-engineer/
