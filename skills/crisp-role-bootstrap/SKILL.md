@@ -1,6 +1,6 @@
 ---
 name: crisp-role-bootstrap
-description: Assume a project role inside a multi-agent repository without re-writing the prompt every time — read that role's definition, read the project state, report back in three lines, then work inside that role's boundaries. Use when someone says "look at X as the pm", "have the designer weigh in", "from a qa perspective", "how would the director see this", "what should this role be doing right now", or asks for a conclusion produced under a named role. Triggers: 以 pm 身份, 让 designer 评一下, qa 视角, 这个角色现在该做什么, role bootstrap.
+description: "Assume a project role inside a multi-agent repository without re-writing the prompt every time — read that role's definition, read the project state, report back in three lines, then work inside that role's boundaries. Use when someone says \"look at X as the pm\", \"have the designer weigh in\", \"from a qa perspective\", \"how would the director see this\", \"what should this role be doing right now\", or asks for a conclusion produced under a named role. Triggers: 以 pm 身份, 让 designer 评一下, qa 视角, 这个角色现在该做什么, role bootstrap."
 version: "1.0.0"
 license: MIT
 ---

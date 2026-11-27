@@ -1,6 +1,6 @@
 ---
 name: crisp-feedback-exec-governance
-description: Governance manual for the user-feedback-specialist role in a multi-agent project — four boundaries, the fixed six-section report structure, and the timing from collection to reporting. The role has only a single appointment text in the record and no work log at all, so every item is single-source and unconfirmed and may be used only as a checklist, never as grounds for a ruling. Use when receiving, transcribing or filing user feedback in that role, or when checking whether this role has any evidence behind its rules. Triggers: 用户反馈专员, 反馈入库, 脱敏, 六段报告, feedback exec.
+description: "Governance manual for the user-feedback-specialist role in a multi-agent project — four boundaries, the fixed six-section report structure, and the timing from collection to reporting. The role has only a single appointment text in the record and no work log at all, so every item is single-source and unconfirmed and may be used only as a checklist, never as grounds for a ruling. Use when receiving, transcribing or filing user feedback in that role, or when checking whether this role has any evidence behind its rules. Triggers: 用户反馈专员, 反馈入库, 脱敏, 六段报告, feedback exec."
 version: "1.0.0"
 license: MIT
 ---

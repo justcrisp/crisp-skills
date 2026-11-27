@@ -4,11 +4,12 @@
 Checks every skill against the contract described in CONTRIBUTING.md:
 
   1. Frontmatter completeness and consistency (name / description / version / license)
-  2. Skill directory name matches the frontmatter `name`
-  3. Structural minimum (a body, and enough headings to be a real procedure)
-  4. Internal links resolve
-  5. Scripts import only the standard library
-  6. No leaked internals (product names, absolute user paths, private ticket ids)
+  2. Frontmatter parses as YAML on a strict reader, not just this script's lenient one
+  3. Skill directory name matches the frontmatter `name`
+  4. Structural minimum (a body, and enough headings to be a real procedure)
+  5. Internal links resolve
+  6. Scripts import only the standard library
+  7. No leaked internals (product names, absolute user paths, private ticket ids)
 
 Exit codes: 0 = all checks passed, 1 = at least one failure, 2 = nothing to check.
 
@@ -92,6 +93,47 @@ def parse_frontmatter(text: str) -> dict[str, str]:
     return fields
 
 
+BLOCK_INDICATORS = (">", "|", ">-", "|-", ">+", "|+")
+
+
+def check_yaml_safety(text: str, res: Result) -> None:
+    """Reject frontmatter that GitHub's YAML parser will refuse.
+
+    The reader above is deliberately lenient: it strips `key: ` and joins the
+    remainder, so `Triggers: a, b` sitting inside an unquoted `description` is
+    absorbed without complaint. GitHub's parser is not lenient — it reads that
+    second `: ` as the start of a nested mapping and renders the file behind a
+    red "mapping values are not allowed in this context" banner. A validator
+    that parses more loosely than its consumer certifies exactly the files the
+    consumer rejects, which is worse than having no validator at all: it makes
+    the failure look like someone else's problem.
+    """
+    if not text.startswith("---"):
+        return
+    end = text.find("\n---", 3)
+    if end == -1:
+        return
+    for offset, line in enumerate(text[3:end].lstrip("\n").splitlines(), start=2):
+        m = re.match(r"^([A-Za-z_][\w-]*):\s*(.*)$", line)
+        if not m:
+            continue
+        key, value = m.group(1), m.group(2)
+        if not value or value[0] in "\"'":
+            continue
+        if value in BLOCK_INDICATORS or value[0] in "[]{}":
+            continue
+        if ": " in value or value.endswith(":"):
+            res.error(
+                f"frontmatter line {offset} `{key}` has an unquoted `: ` — "
+                "YAML reads it as a nested mapping; wrap the whole value in quotes"
+            )
+        if " #" in value:
+            res.error(
+                f"frontmatter line {offset} `{key}` has an unquoted ` #` — "
+                "YAML reads the rest as a comment"
+            )
+
+
 def check_frontmatter(skill_dir: Path, text: str, res: Result) -> None:
     fm = parse_frontmatter(text)
     if not fm:
@@ -155,8 +197,12 @@ def check_imports(py_file: Path, root: Path, res: Result) -> None:
 
 
 def check_leaks(md_file: Path, text: str, root: Path, res: Result) -> None:
+    # Case-insensitive on purpose. The first version matched case-sensitively and
+    # therefore missed `MacDiskPilot` — the exact form the name takes in prose —
+    # while catching `DiskSteward`. A leak scan that only catches the spelling you
+    # happened to type is a scan that certifies the leaks you did not type.
     for pattern, label in FORBIDDEN_PATTERNS:
-        for m in re.finditer(pattern, text):
+        for m in re.finditer(pattern, text, re.IGNORECASE):
             line = text.count("\n", 0, m.start()) + 1
             res.error(f"{md_file.relative_to(root)}:{line}: leaked {label} -> `{m.group(0)}`")
 
@@ -170,6 +216,7 @@ def validate_skill(skill_dir: Path, root: Path) -> Result:
 
     text = skill_md.read_text(encoding="utf-8")
     check_frontmatter(skill_dir, text, res)
+    check_yaml_safety(text, res)
     check_structure(text, res)
 
     for md_file in sorted(skill_dir.rglob("*.md")):

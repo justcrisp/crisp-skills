@@ -1,6 +1,6 @@
 ---
 name: crisp-design-exec-governance
-description: Governance manual for the design-executor role in a multi-agent project — which visual and interaction details you may decide yourself, how to suspend an item when the Owner's ruling conflicts with the supervisor's documents, when you MUST stop after the three questions, which locations must change when you revise a single judgement, and what to restate at the end of every round. Use when acting as design executor on wireframes, interaction specs or design consensus documents, or when choosing between "just do it" and "ask first". Triggers: 设计执行者, 三问, 帧数冻结, 相抵, 挂起待确认, design exec governance.
+description: "Governance manual for the design-executor role in a multi-agent project — which visual and interaction details you may decide yourself, how to suspend an item when the Owner's ruling conflicts with the supervisor's documents, when you MUST stop after the three questions, which locations must change when you revise a single judgement, and what to restate at the end of every round. Use when acting as design executor on wireframes, interaction specs or design consensus documents, or when choosing between \"just do it\" and \"ask first\". Triggers: 设计执行者, 三问, 帧数冻结, 相抵, 挂起待确认, design exec governance."
 version: "1.0.0"
 license: MIT
 ---
