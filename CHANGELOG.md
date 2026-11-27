@@ -109,4 +109,4 @@ re-written for general use.
 
 ---
 
-[1.0.0]: https://github.com/crisplab/crisp-skills/releases/tag/v1.0.0
+[1.0.0]: https://github.com/justcrisp/crisp-skills/releases/tag/v1.0.0

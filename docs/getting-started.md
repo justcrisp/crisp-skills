@@ -6,7 +6,7 @@ A skill is a directory with a `SKILL.md` in it. There is no build step, no depen
 no registration API.
 
 ```bash
-git clone https://github.com/crisplab/crisp-skills.git
+git clone https://github.com/justcrisp/crisp-skills.git
 
 # If your runtime reads a skills directory:
 cp -R crisp-skills/skills/* ~/.your-agent/skills/

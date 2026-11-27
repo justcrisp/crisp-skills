@@ -83,7 +83,7 @@ If you use this library in writing, cite the repository:
 
 ```text
 Crisp Labs. (2026). Crisp Skills: A governance library for human–agent engineering teams.
-https://github.com/crisplab/crisp-skills
+https://github.com/justcrisp/crisp-skills
 ```
 
 ## A note on the name

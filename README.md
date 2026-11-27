@@ -125,7 +125,7 @@ Skills are plain directories: a `SKILL.md` with YAML frontmatter, plus optional
 `references/`, `scripts/` and `assets/`.
 
 ```bash
-git clone https://github.com/crisplab/crisp-skills.git
+git clone https://github.com/justcrisp/crisp-skills.git
 cp -R crisp-skills/skills/* ~/.your-agent/skills/
 ```
 
