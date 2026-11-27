@@ -8,6 +8,46 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning:
 
 ---
 
+## [Unreleased]
+
+### Added
+
+- **`crisp-team-execution-review` `1.0.0`** — assesses how well a team of agents executed
+  its plan, and delivers a finished document in the format the request names (HTML, PDF,
+  Markdown, DOCX). Fixed architecture: current state → verdict → optimisation summary →
+  detailed assessment → detailed recommendations, so the reader can stop after page one and
+  still know the verdict and what to change. Six dimensions — plan fidelity, criterion
+  executability, deviation control, evidence density, rework and convergence, cadence —
+  scored from artefacts with shared 0–10 anchors, and `n/e` for anything that cannot be
+  evidenced. Bundles `collect_execution_facts.py`, which counts commits and reports per
+  item, and explicitly refuses to score.
+- **A seventh failure mode in `docs/background.md`**: *"Done" is a claim* — the failure
+  that only becomes visible once the other six are survivable. An item reported merged,
+  whose only commits on the base branch were the acceptance report and a handover note.
+
+### Changed
+
+- Library count 10 → 11 skills: README header, badge line, layout note, failure table and
+  Layer 3 table; `docs/architecture.md` diagram and per-skill table.
+- **`docs/architecture.md` ASCII box re-aligned.** Four content lines had been overflowing
+  the right border since the first release — the Layer 1 name row by 3 characters, its
+  artefact row by 1. The box is now a uniform 57-character field, and Layer 1's three skill
+  names wrap onto two lines instead of running past the edge.
+
+### Fixed
+
+- **Three skill descriptions broke GitHub's YAML parser.** `crisp-design-exec-governance`,
+  `crisp-feedback-exec-governance` and `crisp-role-bootstrap` carried an unquoted `Triggers: `
+  inside `description`, which YAML reads as the start of a nested mapping; GitHub rendered
+  each file behind a red *"mapping values are not allowed in this context"* banner. All three
+  are now quoted.
+- **The release gate could not have caught it.** `scripts/validate-skills.py` reads
+  frontmatter with a deliberately lenient stdlib parser that strips `key: ` and joins the
+  rest, so the offending `: ` was absorbed without complaint. A validator that parses more
+  loosely than its consumer certifies exactly the files the consumer rejects. Added
+  `check_yaml_safety`, which rejects an unquoted `: `, a trailing `:`, or an unquoted ` #`
+  in any frontmatter value, and verified it fails on the old text before it passed on the new.
+
 ## [1.0.0] — 2026-11-27
 
 First public release. Ten skills, extracted from a production multi-agent project and
