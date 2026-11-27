@@ -1,12 +1,12 @@
-# Crisp Lab
+# Crisp Labs
 
 > A virtual organisation inside a product company — the collection point for the problems
 > found in day-to-day development, and the leverage point the company leans on to build
 > products with AI.
 
-## What Crisp Lab is
+## What Crisp Labs is
 
-Crisp Lab is **not** a separate research institute and **not** a consulting arm. It is a
+Crisp Labs is **not** a separate research institute and **not** a consulting arm. It is a
 **virtual organisation**: no headcount of its own, no separate budget line, no building.
 Its members are the people already shipping the product.
 
@@ -16,7 +16,7 @@ weeks later, a handoff that quietly dropped the binding constraint, a rule that 
 two versions and the two disagree. Each instance is handled locally, competently, and then
 forgotten.
 
-**Crisp Lab is where that stops being local.** Problems found in day-to-day development are
+**Crisp Labs is where that stops being local.** Problems found in day-to-day development are
 collected here, reduced to a pattern, and written down in a form the next project can reuse
 instead of rediscovering at the same cost.
 
@@ -57,7 +57,7 @@ Four commitments, and they are the same ones the skills encode:
 
 ## Who holds what
 
-Crisp Lab has no separate roster — membership follows the product teams. What it does need
+Crisp Labs has no separate roster — membership follows the product teams. What it does need
 is a named owner for the artifacts, because "everyone's lab" is how a collection point
 turns into an archive nobody reads.
 
@@ -82,7 +82,7 @@ turns into an archive nobody reads.
 If you use this library in writing, cite the repository:
 
 ```text
-Crisp Lab. (2026). Crisp Skills: A governance library for human–agent engineering teams.
+Crisp Labs. (2026). Crisp Skills: A governance library for human–agent engineering teams.
 https://github.com/crisplab/crisp-skills
 ```
 

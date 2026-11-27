@@ -12,7 +12,7 @@ is spent on judgement instead of housekeeping.
 ![license](https://img.shields.io/badge/license-MIT-0f7b3f)
 ![format](https://img.shields.io/badge/format-Agent%20Skills-6b7280)
 
-[Why](#why-this-exists) · [The library](#the-library) · [Who it's for](#who-this-is-for) · [Install](#install) · [Usage](#usage) · [Crisp Lab](#crisp-lab) · [Contributing](CONTRIBUTING.md)
+[Why](#why-this-exists) · [The library](#the-library) · [Who it's for](#who-this-is-for) · [Install](#install) · [Usage](#usage) · [Crisp Labs](#crisp-labs) · [Contributing](CONTRIBUTING.md)
 
 </div>
 
@@ -185,9 +185,9 @@ scripts/           validate-skills.py — frontmatter + language + link gate
 .github/           issue templates, CI that runs the validator
 ```
 
-## Crisp Lab
+## Crisp Labs
 
-Crisp Lab is a **virtual organisation inside a product company** — no separate headcount,
+Crisp Labs is a **virtual organisation inside a product company** — no separate headcount,
 no separate building. Its members are the people already shipping the product.
 
 It plays two roles:

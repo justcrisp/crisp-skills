@@ -30,13 +30,17 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning:
 
 - README gained a short "bigger picture" section between the failure table and the library
   catalogue, linking to the full analysis.
-- **Corrected what Crisp Lab is.** It was described as "a small research group", which is
-  wrong: Crisp Lab is a **virtual organisation inside a product company** — no separate
+- **Corrected what Crisp Labs is.** It was described as "a small research group", which is
+  wrong: Crisp Labs is a **virtual organisation inside a product company** — no separate
   headcount or budget, members drawn from the teams already shipping the product. It serves
   as the collection point for problems found in day-to-day development, and as the leverage
   point the company leans on to build products with AI. `TEAM.md` and the README section
   were rewritten; the research question itself is unchanged and now appears verbatim in
   both places.
+- **Organisation name is `Crisp Labs` (plural).** Every occurrence in `README.md`,
+  `TEAM.md`, `CHANGELOG.md` and `LICENSE` was singular before the first public push; the
+  README anchor moved with the heading (`#crisp-lab` → `#crisp-labs`). Nothing else about
+  the organisation changed.
 
 ---
 
