@@ -12,7 +12,7 @@ is spent on judgement instead of housekeeping.
 ![license](https://img.shields.io/badge/license-MIT-0f7b3f)
 ![format](https://img.shields.io/badge/format-Agent%20Skills-6b7280)
 
-[Why](#why-this-exists) · [The library](#the-library) · [Install](#install) · [Usage](#usage) · [Crisp Lab](#crisp-lab) · [Contributing](CONTRIBUTING.md)
+[Why](#why-this-exists) · [The library](#the-library) · [Who it's for](#who-this-is-for) · [Install](#install) · [Usage](#usage) · [Crisp Lab](#crisp-lab) · [Contributing](CONTRIBUTING.md)
 
 </div>
 
@@ -41,6 +41,32 @@ stop-conditions**, not as war stories.
 See [`docs/background.md`](docs/background.md) for the longer version, and
 [`docs/intent.md`](docs/intent.md) for what the library deliberately refuses to do.
 
+### The bigger picture: big-company disease, at 100× speed
+
+Information that degrades as it climbs. Meetings that replace decisions. Two versions of
+every rule. Escalation as the default. Responsibility diluted until nobody owns the
+sentence. The same incident recurring every year, handled competently each time.
+
+Every organisation past a certain size has this, and it is usually blamed on people —
+politics, ego, career incentives, risk aversion.
+
+**An agent team has none of those.** No ego, no career, no politics, no fear of blame. Yet
+a seven-agent team reproduced all of it **inside a week**.
+
+That is the uncomfortable finding behind this library: **big-company disease is not
+primarily a people problem. It is an information-and-authority architecture problem.**
+Human failings amplify it; they do not originate it. Agents make it worse in four specific
+ways — memory defaults to zero, every session starts blind, asking is free for the asker
+and expensive for the owner, and fluency is unbounded — which is precisely why they make
+the *structural* causes visible so quickly.
+
+Which means the fixes port in both directions. The handoff, the ledger, the citable rule,
+the decision right, the org review: none of them are AI ideas. They are what a functioning
+organisation does when it writes its architecture down instead of carrying it in people's
+heads.
+
+Full analysis and the symptom-to-skill mapping: [`docs/background.md`](docs/background.md#the-disease-this-is-really-about).
+
 ## The library
 
 ### Layer 1 — State that survives a session
@@ -67,6 +93,31 @@ See [`docs/background.md`](docs/background.md) for the longer version, and
 |---|---|
 | **[crisp-team-org-review](skills/crisp-team-org-review/)** | Is this org chart sound? Five-dimension score, the single most fatal finding, then a dry-run of a real task through the roles |
 | **[crisp-team-process-improve](skills/crisp-team-process-improve/)** | Where is the process rotting? Reads work records against role definitions and proposes actions with an owner and a close condition |
+
+## Who this is for
+
+| If this is you | Why it fits |
+|---|---|
+| **Your project is bigger than one person's memory** | Multiple modules, multiple milestones, several contributors. The library exists to hold the parts you cannot. |
+| **You want control more than you want speed** | Every skill trades a little speed for "this can be checked later". If speed is the only metric, the checks will feel like tax. |
+| **You are willing to write things down** | The artifacts *are* documents — an envelope, a ledger, a rule table. If writing is not going to happen, nothing here will work. |
+| **You do not fully trust AI** | **This is the best-fit audience, not the worst.** The library never asks you to trust the model. It asks the model to hand over a source, a quote and a check — and then you verify, line by line, and trust none of it. |
+| **You inherited a project, or will hand one over** | Handoff and the decision ledger are the two artifacts that survive a change of owner. |
+| **You must prove process to someone outside** | Audit, client review, regulator, outsourced delivery. A ledger with locators is evidence; a narrative summary is not. |
+| **The same question keeps coming back** | That is a symptom of a rule that was never written in a usable form, not of a person who keeps forgetting. |
+
+And the honest counterpart:
+
+| If this is you | Why it will not help |
+|---|---|
+| One session finishes the job | The overhead is larger than the work. |
+| You need a demo by Friday | Adoption is deliberately staged over weeks; installing all ten at once produces nothing. |
+| You will not maintain written artifacts | The whole library is those artifacts. |
+| You want AI to make the judgement calls | It does not, by design. It takes over the bookkeeping so a human can keep the judgement. |
+| You are looking for a stronger prompt | This is not a prompt pack. Prompts are tuned to a model; artifacts are tuned to a process. |
+
+> If your distrust of AI means *"I would rather not use it"* — this library is not for you.
+> If your distrust means *"I want to be able to check it"* — it was written for you.
 
 ## Install
 

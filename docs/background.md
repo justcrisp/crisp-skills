@@ -1,5 +1,73 @@
 # Background
 
+## The disease this is really about
+
+Every organisation past a certain size develops the same symptoms, and everyone recognises
+them:
+
+- **Information degrades as it climbs.** The person doing the work knows exactly what is
+  wrong. Two layers up, it is a bullet point. Three layers up, it is a number that is
+  technically true and practically useless.
+- **Meetings replace decisions.** A topic is discussed for the fourth time, and the fourth
+  discussion produces a fifth meeting.
+- **Process serves self-protection, not delivery.** The approval exists so that nobody can
+  be blamed, not so that anything gets better.
+- **Responsibility is diluted.** Everyone is accountable for the milestone. Nobody is
+  accountable for the sentence.
+- **Rules accumulate until nobody reads them.** The rulebook is 200 pages, and the actual
+  operating rules are the dozen things people say to each other in the corridor.
+- **Two versions of every rule.** The written one and the one people follow. They diverge
+  slowly, then all at once.
+- **Escalation is the default.** Anything ambiguous goes up, because going up is free for
+  the person escalating and expensive only for the person at the top.
+- **The same incident recurs annually.** Each occurrence is handled competently. Nobody
+  notices it is the same incident.
+
+This is what people mean by **big-company disease**. It is usually explained by human
+nature — politics, ego, career incentives, laziness, risk aversion. That explanation is
+comfortable, because it is unfalsifiable and it lets the structure off the hook.
+
+### Agent teams are the controlled experiment
+
+An agent team has no ego, no career, no politics, no fatigue, and no fear of being blamed.
+It also has no memory, no shared context, and no cost to asking a question.
+
+So when a seven-agent team reproduces the same eight symptoms **inside a week**, the
+comfortable explanation is no longer available. There was nobody left to be political.
+
+That is the uncomfortable finding behind this library: **big-company disease is not
+primarily a people problem. It is an information-and-authority architecture problem.**
+Human failings amplify it. They do not originate it.
+
+| Symptom | How it reappears in an agent team | Structural cause | Skill |
+|---|---|---|---|
+| Information degrades as it climbs | Context collapse — after three hops the binding constraint is gone | Every hop is a lossy compression, and there is no channel back to the original | [`agent-handoff`](../skills/crisp-agent-handoff/) |
+| Meetings replace decisions | Hundreds of kilobytes of logs; nobody can say what is settled | Decisions and discussion share one medium, with no state field | [`decision-extractor`](../skills/crisp-decision-extractor/) |
+| Two versions of every rule | Rules live in heads; a second definition appears and diverges | No provenance, no evidence threshold, no version | [`governance-extractor`](../skills/crisp-governance-extractor/) |
+| Escalation is the default | Every boundary becomes a question to the owner | The rule set said *when not to ask* and never said *what you may decide* | [`role-bootstrap`](../skills/crisp-role-bootstrap/) + the `*-governance` skills |
+| Fiefdoms and overlapping mandates | Two roles quietly own one decision; nobody owns arbitration | The org chart was never written down, so it can never be reviewed | [`team-org-review`](../skills/crisp-team-org-review/) |
+| The same incident recurs | One class of failure every two weeks, handled well each time | Nothing collects signals across incidents | [`team-process-improve`](../skills/crisp-team-process-improve/) |
+
+### What agents make worse, and why that is useful
+
+Four properties of agents compress the disease from years into days:
+
+1. **Memory defaults to zero.** Institutional memory is not inherited; it is rebuilt or
+   lost, every session.
+2. **Every session starts blind.** There is no corridor, no shared whiteboard, no
+   overheard conversation carrying the context.
+3. **Asking is free for the asker.** Escalation costs the agent nothing and the human
+   everything, so it happens at every boundary.
+4. **Fluency is unbounded.** An agent produces a confident, well-structured summary of
+   something it has half understood. This is the most dangerous property in the list,
+   because it defeats exactly the review that would have caught the other three.
+
+Those four make the structural causes *visible*. That is why this library exists: an agent
+team is a cheap, fast, honest stress test of an organisation's architecture, and the fixes
+that work on the agent team are the fixes that were always needed for the humans.
+
+The rest of this document is the evidence — six failures, in the order we hit them.
+
 ## The problem this library was written against
 
 A multi-agent project has an unusual failure profile. The individual steps are usually

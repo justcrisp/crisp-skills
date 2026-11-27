@@ -8,6 +8,31 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning:
 
 ---
 
+## [Unreleased]
+
+### Added
+
+- **`docs/background.md` — "The disease this is really about."** Frames the six failure
+  modes as an accelerated reproduction of big-company disease (information degrading as it
+  climbs, meetings replacing decisions, duplicate rules, escalation as default, fiefdoms,
+  recurring incidents). Argues the structural point: an agent team removes ego, politics
+  and career incentives, so when the same symptoms appear in a week, the cause cannot be
+  human nature — it is information-and-authority architecture. Includes a
+  symptom → agent-team manifestation → structural cause → skill mapping table, and the
+  four properties of agents that make the structural causes visible faster.
+- **README — "Who this is for."** Two tables: who the library fits (large scope, wanting
+  controllability, willing to write artifacts, distrustful of AI, inheriting or handing
+  over a project, needing to prove process, recurring questions) and who it does not
+  (one-session tasks, demo deadlines, no written artifacts, wanting AI to make the
+  judgement, looking for a prompt).
+
+### Changed
+
+- README gained a short "bigger picture" section between the failure table and the library
+  catalogue, linking to the full analysis.
+
+---
+
 ## [1.0.0] — 2026-11-27
 
 First public release. Ten skills, extracted from a production multi-agent project and
