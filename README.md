@@ -8,9 +8,9 @@ Ten portable skills that keep a multi-agent project honest — decisions that st
 rules that can be cited, handoffs that don't lose the plot, and an owner whose attention
 is spent on judgement instead of housekeeping.
 
-![skills](https://img.shields.io/badge/skills-10-2f5fd0)
-![license](https://img.shields.io/badge/license-MIT-0f7b3f)
-![format](https://img.shields.io/badge/format-Agent%20Skills-6b7280)
+[![validate](https://github.com/justcrisp/crisp-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/justcrisp/crisp-skills/actions/workflows/validate.yml)
+
+**10 skills** · **MIT licensed** · **Agent Skills format**
 
 [Why](#why-this-exists) · [The library](#the-library) · [Who it's for](#who-this-is-for) · [Install](#install) · [Usage](#usage) · [Crisp Labs](#crisp-labs) · [Contributing](CONTRIBUTING.md)
 
