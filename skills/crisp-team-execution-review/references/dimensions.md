@@ -2,6 +2,8 @@
 
 Six, not twelve. Each one answers a question that a reader would ask anyway; anything beyond these six is a sub-clause, and a review with twelve scores gets read as a dashboard rather than a judgement.
 
+**These six measure execution, not its cause.** Attribution is a separate section with its own rules (`attribution.md`) and no score. A seventh number for "why" would be the one most likely to be invented and the one most likely to be acted on — which is exactly the wrong pair of properties.
+
 Score each 0–10. **A dimension you cannot evidence is `n/e`, not 6.** Anchors below are shared across dimensions so the numbers are comparable between reviews.
 
 | Dimension | Question it answers |
@@ -113,7 +115,7 @@ python3 scripts/collect_execution_facts.py --repo . --plan <plan.md> --json /tmp
 
 ## Caveats — what these six numbers cannot tell you
 
-**They do not measure model quality on their own.** A team's execution score is a property of the *system*: the plan, the criteria, the dispatch specs, the review gates, the models. When one role's numbers are worse than the others, the first hypothesis is not "weaker model" — it is "that role received worse input". Check the dispatch spec first. Only when the input is demonstrably adequate does a low score become a candidate signal about the model.
+**They do not measure model quality on their own.** A team's execution score is a property of the *system*: the plan, the criteria, the dispatch specs, the review gates, the models. When one role's numbers are worse than the others, the first hypothesis is not "weaker model" — it is "that role received worse input". Check the dispatch spec first. Only when the input is demonstrably adequate does a low score become a candidate signal about the model — and `attribution.md` T2 and T6 define what "demonstrably adequate" has to be checked against, because "I read the ticket and it looked fine" is not that.
 
 **They do not measure whether the plan was worth executing.** A team can score 9/10 on executing a plan that should not have been approved.
 

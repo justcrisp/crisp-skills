@@ -94,7 +94,7 @@ Full analysis and the symptom-to-skill mapping: [`docs/background.md`](docs/back
 |---|---|
 | **[crisp-team-org-review](skills/crisp-team-org-review/)** | Is this org chart sound? Five-dimension score, the single most fatal finding, then a dry-run of a real task through the roles |
 | **[crisp-team-process-improve](skills/crisp-team-process-improve/)** | Where is the process rotting? Reads work records against role definitions and proposes actions with an owner and a close condition |
-| **[crisp-team-execution-review](skills/crisp-team-execution-review/)** | Did we actually execute the plan? Six scored dimensions from artefacts, delivered as a finished document — verdict and optimisation summary on page one, detailed assessment and detailed recommendations after |
+| **[crisp-team-execution-review](skills/crisp-team-execution-review/)** | Did we actually execute the plan — and why did it go that way? Six scored dimensions from artefacts, then an attribution of the deviation to a cause (optimistic plan, unexecutable criteria, execution capability, unbounded divergence, external gate) with six tests that separate them, and `cannot attribute` when the record cannot. Delivered as a finished document: verdict, attribution and optimisation summary on page one |
 
 ## Who this is for
 

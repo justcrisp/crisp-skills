@@ -13,6 +13,9 @@ Scope, stated up front because it decides what the numbers mean:
 * It classifies a commit as a *record* commit when every touched path is a record
   path, and as a *code* commit otherwise. One code path makes the whole commit code.
 * It reads the plan as an ordered list of ids, first appearance wins.
+* Stall clusters are computed from *stalled* items only, so a gate that blocked
+  work before any commit was made does not appear. **Absence of a cluster is not
+  evidence that no gate existed.**
 
 Usage:
 
@@ -179,6 +182,21 @@ def main() -> int:
             and (today - datetime.strptime(row["last_commit"], "%Y-%m-%d").date()).days > args.stall_days
         )
 
+    # Stall clustering. The fingerprint of an external gate is several unrelated
+    # items stopping on the same day; a capability or plan problem scatters the
+    # stops across the window instead. Only stalled items participate, which
+    # excludes the false positive that matters: a batch that legitimately closed
+    # several items in one commit — those items are recent, not stalled.
+    by_stop: dict[str, list[str]] = {}
+    for tid, row in per_id.items():
+        if row["stalled"]:
+            by_stop.setdefault(row["last_commit"], []).append(tid)
+    stall_clusters = [
+        {"stopped_on": stopped, "items": sorted(ids)}
+        for stopped, ids in sorted(by_stop.items(), key=lambda kv: (-len(kv[1]), kv[0]))
+        if len(ids) >= 2
+    ]
+
     actual_rank = {
         tid: i for i, (tid, _) in enumerate(
             sorted(((t, r["first_commit"]) for t, r in per_id.items()), key=lambda kv: kv[1])
@@ -201,6 +219,7 @@ def main() -> int:
         ),
         "order_inversions": count_inversions(planned, actual_rank),
         "stalled": sorted(t for t, r in per_id.items() if r["stalled"]),
+        "stall_clusters": stall_clusters,
         "not_in_plan_but_committed": sorted(t for t in per_id if planned and t not in planned),
         "commits_scanned": len(commits),
     }
@@ -238,6 +257,13 @@ def main() -> int:
     if summary["stalled"]:
         print(f"stalled >{args.stall_days}d        {len(summary['stalled'])}: "
               f"{', '.join(summary['stalled'][:8])}")
+    for cluster in summary["stall_clusters"]:
+        print(f"stop cluster  {cluster['stopped_on']}  {len(cluster['items'])} items: "
+              f"{', '.join(cluster['items'][:8])}")
+    if summary["stall_clusters"]:
+        print("              unrelated items stopping on one day is the fingerprint of an\n"
+              "              external gate (attribution C5), not of the team — but check\n"
+              "              whether one commit closed them all before believing it.")
     print(f"order inversions     {summary['order_inversions']}")
     if args.json:
         print(f"json       {args.json}")

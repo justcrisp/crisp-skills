@@ -11,6 +11,7 @@ Sources: <plan file> · <commit range> · <report dir> · <deviation ledger, if 
 > **What this review cannot tell you**: <2–4 specific limits — not a disclaimer>
 > - Not measured: <e.g. anything depending on a runtime that changed mid-window>
 > - Not covered: <items outside the window; items with no record at all>
+> - Not attributable: <the cause you could not separate, and the test that would>
 > - Not ruled on: <matters inside the owner's authority; this report gives options only>
 
 ---
@@ -53,7 +54,23 @@ it costs.>
 
 ---
 
-## 3. Optimisation summary
+## 3. Attribution
+
+**Why the plan and the execution parted company.** One primary cause, at most two contributing. Detail and the tests behind it go in §5.
+
+| | |
+|---|---|
+| **Primary cause** | <C1–C5 — and the one artefact that discriminates it> |
+| **Contributing** | <0–2, each with its effect on the primary> |
+| **Confidence** | <high / moderate / cannot attribute — and what would raise it> |
+| **Would change my mind** | <the single piece of evidence that would overturn this> |
+
+<2–3 lines: which discriminator was decisive, which one you could not run. If `cannot
+attribute`, say what is missing and who has it — that is the section's whole content.>
+
+---
+
+## 4. Optimisation summary
 
 Three to five changes, ordered by leverage. One line each: what to change, and which dimension it moves.
 
@@ -66,10 +83,11 @@ is a wish list; the reader will implement none of them.>
 
 ---
 
-## 4. Detailed assessment
+## 5. Detailed assessment
 
-One subsection per dimension, in D1–D6 order. Skip none: a dimension with no findings still gets
-a line saying so, because "we looked and found nothing" is information.
+One subsection per dimension, in D1–D6 order, then one for the attribution. Skip none: a
+dimension with no findings still gets a line saying so, because "we looked and found nothing"
+is information.
 
 ### D<n> — <dimension name>　**<score>**
 
@@ -87,10 +105,27 @@ it landed in and what would move it up one band.>
 
 ---
 
-## 5. Detailed recommendations
+### A — Attribution (not a dimension, and not scored)
 
-One subsection per dimension that scored below 9 or produced a finding. Each recommendation has
-four fields — a recommendation missing any of them is a suggestion, not a recommendation.
+**What the record can and cannot separate**: <one line per candidate cause that was live,
+with the test result — `T2: 2 executors, same criterion, different output → C2` — or
+`T6 not runnable: no comparable items`>
+
+| Cause | Test run | Result |
+|---|---|---|
+| C<n> <name> | T<n> | <supports / rules out / could not run> |
+
+<Then one paragraph: what the decisive artefact was, and the counter-evidence you looked for
+and did not find. Naming what you looked for and failed to find is what separates an
+attribution from an impression.>
+
+---
+
+## 6. Detailed recommendations
+
+One subsection per dimension that scored below 9 or produced a finding, plus one for the
+attribution if it produced a cause. Each recommendation has four fields — a recommendation
+missing any of them is a suggestion, not a recommendation.
 
 ### D<n> — <dimension name>
 
@@ -104,7 +139,7 @@ four fields — a recommendation missing any of them is a suggestion, not a reco
 
 ---
 
-## 6. Evidence index
+## 7. Evidence index
 
 | Locator | What it is | Findings it supports |
 |---|---|---|
@@ -127,6 +162,12 @@ get the same numbers. If a number came from a source that is not re-runnable, sa
 **The current-state table is a fact table, not a scoreboard.** No green/red cells, no percentages of completion. Percentages invite the reader to compute a progress figure you did not measure.
 
 **Optimisation summary is ranked, not grouped.** Do not group by dimension; group by leverage. The reader wants to know what to do first.
+
+**Attribution sits before the optimisation summary because the ordering depends on it.** A plan-side cause puts the first fix in the plan template; an execution-side cause puts it in the dispatch spec. Recommend before attributing and you get recommendations that treat the symptom — which is how a review can be entirely correct and still change nothing.
+
+**Attribution is not a score, and `cannot attribute` is not a failure.** It gets no number: `n/e` on a dimension means "the record cannot answer this", and most attributions deserve exactly that treatment, which a 0–10 band cannot express. Write the cause only when a named discriminator from `references/attribution.md` survives; otherwise write what is missing and which test would settle it. A confident cause with no test behind it will be acted on, which makes it worse than no cause.
+
+**The `Would change my mind` row is not decoration.** If you cannot fill it, you do not have an attribution — you have a preference with evidence attached. That row is also the cheapest way for the owner to audit the section: they read one line and know whether the cause is load-bearing.
 
 **Banned phrases** — if any appears, delete the sentence and write the fact instead:
 

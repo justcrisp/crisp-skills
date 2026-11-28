@@ -12,6 +12,20 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning:
 
 ### Added
 
+- **`crisp-team-execution-review` `1.1.0`** — a new §3 **Attribution**, placed between the
+  verdict and the optimisation summary, with `references/attribution.md` behind it. Six
+  dimensions said *how well* the plan was executed; nothing said *why*, and the two most
+  common causes call for opposite fixes — an optimistic plan points at the estimator, an
+  unexecutable criterion points at the plan template. Five candidate causes (optimistic
+  plan, under-specified criteria, execution capability, unbounded divergence, external
+  gate), each with a fingerprint it alone predicts, and six discriminating tests: T1
+  date-vs-definition, T2 two executors one criterion, T3 was the added work necessary,
+  T4 did the same mistake return, T5 the natural experiment, T6 the base rate.
+  `cannot attribute` is a first-class result; the section is deliberately **not** a seventh
+  score, because a 0–10 band cannot express "the record cannot separate these" and would
+  be the number most likely to be invented and most likely to be acted on.
+  `collect_execution_facts.py` gains one additive field, `stall_clusters`, so the external-gate
+  fingerprint is visible without reading `items[]` by hand.
 - **`crisp-team-execution-review` `1.0.0`** — assesses how well a team of agents executed
   its plan, and delivers a finished document in the format the request names (HTML, PDF,
   Markdown, DOCX). Fixed architecture: current state → verdict → optimisation summary →

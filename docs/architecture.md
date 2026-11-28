@@ -48,7 +48,7 @@ A library that only flows upwards becomes a report nobody acts on.
 | `*-governance` | the role's own rule set | decisions + stop events | Layer 3 observation |
 | `team-org-review` | role definitions, work records | scorecard, most-fatal finding, dry-run | the owner |
 | `team-process-improve` | work records, role definitions | recurring signals, actions with owners | the owner, then Layer 2 |
-| `team-execution-review` | plan, commit range, acceptance reports | a finished document: scored verdict, optimisation summary, detailed assessment, detailed recommendations | the owner |
+| `team-execution-review` | plan, commit range, acceptance reports, the specs the executors were given | a finished document: scored verdict, attribution with its discriminating test, optimisation summary, detailed assessment, detailed recommendations | the owner |
 
 ## Why the boundary between Layer 1 and Layer 2 is where it is
 

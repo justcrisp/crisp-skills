@@ -79,6 +79,7 @@ week one produces a beautiful report about a process that does not exist yet.
 | The team's structure feels wrong but nobody can name why | `team-org-review` |
 | The same incident keeps recurring | `team-process-improve` |
 | "Did we actually execute the plan?" — and the answer has to survive a stranger checking it | `team-execution-review` |
+| "Was the plan too optimistic, or was the team the problem?" — and a shrug is not an answer | `team-execution-review` |
 
 ## Common mistakes
 
