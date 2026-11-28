@@ -184,7 +184,7 @@ In the internal version every quote under each rule was a verbatim corpus fragme
 
 ## Entries below threshold (MUST NOT be used as rules)
 
-The entry below has only 1 piece of evidence, below the "≥2 independent evidence" threshold; it is a lead only.
+The entries below have only 1 piece of evidence each, below the "≥2 independent evidence" threshold; they are leads only.
 
 ### Governance text must not quote the prohibited word itself (QUA quality floor)
 
@@ -195,3 +195,15 @@ The entry below has only 1 piece of evidence, below the "≥2 independent eviden
 **Promotion condition**　requires a second instance of the same kind.
 
 **Note**　The only source text was: "Lesson: in governance text, 'quoting' a prohibited word itself manufactures a violation — when describing where a hit occurs, point to the line, do not quote the sentence." It was not registered as an evidence entry this run (below 2), so evidence_ids is empty and it is recorded as a lead only.
+
+### A ruling that changes the rules has no landing path (AUT landing)
+
+**Statement**　Every path in a repository belongs to a role. A ruling that changes the rules themselves belongs to no role, so nobody may commit it — and because escalation is documented in one direction only, nobody reads it at a fixed moment either. The change stays on disk and is not in force, while the executing side waits for it and is right to wait.
+
+Working method: separate `origin` (role | Owner) from `role` (who held the pen); write the ruling as a record marked `origin=OWNER` listing the paths it touches and who owns each; the **path owner** commits it, and committing ratifies it; the **dispatch gate** lands it before dispatching; a pending Owner ruling outranks the role's own uncommitted hunks; the ruling never shares a commit with a role's work. Do not create an Owner role, and do not grant the Owner commit rights — the first breaks the role model, the second breaks the single-writer invariant.
+
+**Evidence**　none
+
+**Promotion condition**　Two independent instances of the failure — a ruling stranded on disk with no importer, in two separate projects or two separate changes — plus one instance where the fix demonstrably shortened the wait.
+
+**Note**　`SKILL.md` §4 is marked 〔inference〕 for this reason. The three failure modes (no owner, no downward channel, mutual wait) were each observed **once, in a single corpus**, and one corpus cannot supply two independent instances. It MUST NOT be cited as a rule id, and it MUST NOT be presented to the executing side as an existing rule.

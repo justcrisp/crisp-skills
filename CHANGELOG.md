@@ -12,6 +12,21 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning:
 
 ### Added
 
+- **`crisp-director-governance` `1.1.0`** — a new §4 **How a ruling lands in the
+  repository** 〔inference〕. The manual covered who may decide and how a ruling must be
+  worded, but not how it physically reaches the code. A ruling that changes the rules has
+  **no path of its own**: every path belongs to a role, the role whose domain the file sits
+  in is often forbidden to touch it, and escalation is documented in one direction only —
+  so the executing side waits for the ruling to land while the Owner waits for a role to
+  commit it, and both are obeying the rules. The fix is not commit rights (that breaks the
+  single-writer invariant and leaves a permanent exception); it is separating `origin` from
+  `role`, writing the ruling as an `origin=OWNER` record that lists its paths, having the
+  **path owner** commit it, and landing it at the **dispatch gate** that already exists.
+  Includes the tie-break (a pending ruling outranks the role's own hunks), the
+  no-mixing rule, the ban on making the rule self-applying, and the scope requirement that
+  keeps the gate from firing on ordinary work-in-progress. Recorded as a below-threshold
+  lead in `references/rules.md`: one corpus supplied each failure mode once, and one corpus
+  cannot supply two independent instances.
 - **`crisp-team-execution-review` `1.1.0`** — a new §3 **Attribution**, placed between the
   verdict and the optimisation summary, with `references/attribution.md` behind it. Six
   dimensions said *how well* the plan was executed; nothing said *why*, and the two most

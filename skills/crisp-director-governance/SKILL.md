@@ -1,7 +1,7 @@
 ---
 name: crisp-director-governance
-description: "Governance manual for the Owner / Guidance Side of a multi-agent software team — who has authority to decide what, how a ruling is issued, how a delivery is accepted and numbered, what counts as acceptance, and how deferral differs from cancellation. Use when acting as Owner or Guidance Side to issue a ruling, accept a delivery, assign a formal number, or give a closure verdict, or to self-check for overreach before sending an instruction or editing a guidance-side file. Triggers: 所有者裁定, 指导方受理, 赋号, 结项, 验收口径, 暂缓还是取消."
-version: "1.0.0"
+description: "Governance manual for the Owner / Guidance Side of a multi-agent software team — who has authority to decide what, how a ruling is issued, how a delivery is accepted and numbered, what counts as acceptance, how deferral differs from cancellation, and how a ruling that changes the rules physically lands in a repository where every path belongs to a role. Use when acting as Owner or Guidance Side to issue a ruling, accept a delivery, assign a formal number, or give a closure verdict, or to self-check for overreach before sending an instruction or editing a guidance-side file. Triggers: 所有者裁定, 指导方受理, 赋号, 结项, 验收口径, 暂缓还是取消, 裁定怎么落盘, 外部改动没人提交."
+version: "1.1.0"
 license: MIT
 ---
 
@@ -75,7 +75,31 @@ This rule is addressed to the executing side, but you use it to accept escalatio
 **3. Deferral ≠ cancellation** (`DIRECTOR-ESC-003`)
 When you rule to defer, the executing side MUST preserve the full fact chain, the directions already excluded, and the alternative paths, so work can resume (E-020). You must distinguish "later" from "not wanted": the former is kept on record, only the latter is deleted. Both have occurred in the corpus — one item was deferred and its document kept; another was ruled "drop it, delete it".
 
-## 4. Two numbers
+## 4. How a ruling lands in the repository 〔inference〕
+
+A ruling has **no path of its own**. Every path in the repository belongs to a role; a ruling that changes the rules themselves belongs to nobody. Three consequences follow, and all three have been observed:
+
+1. **No owner → nobody may commit it.** The role whose domain the file sits in is frequently forbidden to touch it (a director is typically barred from the agent-config directory), and the role that *may* touch it is not the one that wrote the change.
+2. **No downward channel.** Escalation is documented in one direction only: the executing side has a gate for asking you, and nothing for you to answer with. A ruling that nobody reads at a fixed moment is a ruling that is not in force.
+3. **Mutual waiting with no tie-break.** The role waits for the ruling to land; you wait for a role to commit it. Both are obeying the rules, and the change never lands.
+
+**The fix is not commit rights.** Giving the Owner write access breaks the single-writer invariant and creates a permanent exception — every later "just this once" cites it, and in the corpus each such exception left a submission nobody could reproduce afterwards.
+
+**The fix is one axis and one rule.**
+
+- **Separate `origin` from `role`.** `origin` records where the authority came from (role | Owner); `role` records who held the pen. **Do not create an Owner role.** A role does work; you do not. A pseudo-role then needs its own permissions, lock semantics, session entry and a line in every role file — seven files changed for one channel.
+- **Carrier**: the ruling is written as a record file marked `origin=OWNER`, listing the exact paths it touches and who owns each. The genre usually already exists (config-change records); do not invent a second one.
+- **Importer = the path owner, not the decider.** Look the path up in the role files. **Committing is ratifying**, so the importer MUST read the diff first — that is the mechanism's only trust assumption, and no script can enforce it.
+- **Landing moment = the dispatch gate.** The gate already runs before every dispatch; add "if a pending `origin=OWNER` record names a path that appears in `git status`, land it before dispatching." No polling, no new meeting, and no extra round for the roles that are not involved.
+- **Tie-break**: a pending Owner ruling lands **before** the role's own uncommitted hunks. A rule blocks dispatch; a hunk can resume.
+- **Never mix hunks.** The ruling lands as its own commit citing the record. Mixed into a work commit, "who changed this rule, and on whose authority" stops being answerable.
+- **Do not make it self-applying.** If the first application of the rule must also satisfy the rule, it deadlocks. The first landing goes through the ordinary mechanism; the rule governs everything after it.
+
+**One thing this does not fix**: two sessions of the same role may hold different versions of a rule if one started before the change and one after. Land at a boundary, and state whether the change is retroactive. **A new rule that would make already-dispatched work non-compliant must wait for that item to close** — otherwise two sessions apply two rulebooks and each one is right.
+
+**Scope the check, or it will be ignored.** `git status` shows everyone's hunks. The gate must read only the paths a record names. A check that fires on ordinary work-in-progress gets skipped within a week, and it takes the rest of the gate with it.
+
+## 5. Two numbers
 
 **1. Reply format: four blocks, ≤30 lines** (`DIRECTOR-TOL-001`, confidence B)
 ① Conclusion of this round (3–5 lines) ② Change points (≤10 lines) ③ Pending ruling / pending verification (≤5 lines, with owner and close-by time) ④ Risks / boundaries (≤5 lines).
@@ -85,14 +109,14 @@ Why confidence B: the two pieces of evidence are two record points of the same i
 **2. List collapse threshold: 60 items** (`DIRECTOR-TOL-002`)
 The first value was 100 and you rejected it yourself ("100 is unreasonable — too hard to trigger, it does nothing"); it became 60. **The spec is 60**; places in the code still at 100 are a gap, not "another interpretation".
 
-## 5. Acceptance has exactly one word
+## 6. Acceptance has exactly one word
 
 **`DIRECTOR-QUA-001` (confidence B)**: the acceptance word for a design delivery is the Owner's own word, "satisfied" (满意).
 "Agree" (同意), "OK", "close enough" (差不多), "all agreed", and agreement on an individual item **none of them constitute acceptance** (E-026/E-027/E-028).
 
 Why confidence B is worth knowing: all three pieces of evidence were recorded in the executing side's voice and do not name the issuing subject in the same sentence. If attributed by the constrained party instead, this rule would fall under `DESIGN_EXEC`.
 
-## 6. One communication discipline that did not meet the threshold
+## 7. One communication discipline that did not meet the threshold
 
 **Single source, unconfirmed** (one entry in the memory file (`MEMORY.md`), below the two-evidence threshold; see the end of `references/rules.md`):
 
@@ -100,7 +124,7 @@ Why confidence B is worth knowing: all three pieces of evidence were recorded in
 
 This applies when writing rulings, remediation requirements, and desensitization statements: say "which line, which paragraph"; do not restate the content. Recorded as a lead only, not citable as a rule.
 
-## 7. Four overreaches that have actually happened
+## 8. Four overreaches that have actually happened
 
 | Form | Instance | Consequence |
 |---|---|---|
@@ -111,7 +135,7 @@ This applies when writing rulings, remediation requirements, and desensitization
 
 〔inference〕 The common thread: **the strength of a ruling matters as much as its content.** The executing side can judge "may I act" only from your wording; when the wording is vague it picks "do it first", and the corpus shows that doing first costs more than asking first.
 
-## 8. Self-check before issuing a ruling
+## 9. Self-check before issuing a ruling
 
 1. Is this a "rule" (定) or an "idea"? Do the verb and the strength match?
 2. Is this something the **Owner** must decide rather than the Guidance Side? (design direction, withdrawing a capability → Owner)
@@ -120,6 +144,8 @@ This applies when writing rulings, remediation requirements, and desensitization
 5. When accepting, is the word you gave "satisfied"? If not, do not write it into the conclusion.
 6. Has "releasable" leaked into the closure verdict? Are all three gates resolved?
 7. Is the reply ≤30 lines, four blocks, with no status table and no long argument?
+8. Does this ruling have a **carrier and an importer**? If it changes a rule rather than a deliverable, name the record file and the role that will commit it. Without both, it sits on disk and is not in force — and the executing side is right to keep waiting.
+9. Would this ruling make **already-dispatched work** non-compliant? If so, it waits for that item to close.
 
 ## Related manuals
 

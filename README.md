@@ -83,7 +83,7 @@ Full analysis and the symptom-to-skill mapping: [`docs/background.md`](docs/back
 | Skill | Governs | Core question it answers |
 |---|---|---|
 | **[crisp-role-bootstrap](skills/crisp-role-bootstrap/)** | Any role in a repo that keeps role definitions on disk | "Read my role, read the state, tell me in three lines what I owe — then work" |
-| **[crisp-director-governance](skills/crisp-director-governance/)** | Scheduling, sequencing, arbitration | Who decides what, and when must the director stop escalating |
+| **[crisp-director-governance](skills/crisp-director-governance/)** | Scheduling, sequencing, arbitration | Who decides what, when must the director stop escalating, and how a ruling that changes the rules actually lands in a repository where every path belongs to a role |
 | **[crisp-dev-exec-governance](skills/crisp-dev-exec-governance/)** | Implementation | What a developer may decide alone, and the three cases where it must stop |
 | **[crisp-design-exec-governance](skills/crisp-design-exec-governance/)** | Design execution | What is self-decidable in a frozen spec, and how to handle a conflict instead of silently resolving it |
 | **[crisp-feedback-exec-governance](skills/crisp-feedback-exec-governance/)** | Inbound user feedback | Four boundaries, a six-part report, and the rule that feedback never auto-dispatches work |
