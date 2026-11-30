@@ -37,6 +37,10 @@ talking. State flows down; rules flow up.
 The loop matters: a library that only flows downwards becomes a rule set nobody can audit.
 A library that only flows upwards becomes a report nobody acts on.
 
+**This file answers "what kind of thing is lost". For "at which moment of a delivery cycle
+do I reach for this", see [`flow.md`](flow.md)** — the same eleven skills, ordered by time
+instead of by layer.
+
 ## What each skill produces and consumes
 
 | Skill | Consumes | Produces | Downstream consumer |

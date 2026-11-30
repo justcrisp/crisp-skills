@@ -21,9 +21,9 @@ Verify a copy at any time:
 python3 crisp-skills/scripts/validate-skills.py --root crisp-skills
 ```
 
-## Start with two skills, not ten
+## Start with two skills, not eleven
 
-Installing all ten at once is the most common way to get nothing out of this library. Each
+Installing all eleven at once is the most common way to get nothing out of this library. Each
 skill adds rules, and a rule set nobody has read is worse than no rule set.
 
 ### Week 1 — state

@@ -12,7 +12,9 @@ is spent on judgement instead of housekeeping.
 
 **11 skills** · **MIT licensed** · **Agent Skills format**
 
-[Why](#why-this-exists) · [The library](#the-library) · [Who it's for](#who-this-is-for) · [Install](#install) · [Usage](#usage) · [Crisp Labs](#crisp-labs) · [Contributing](CONTRIBUTING.md)
+**English** · [简体中文](README.zh-CN.md)
+
+[Why](#why-this-exists) · [The library](#the-library) · [Flow](docs/flow.md) · [Who it's for](#who-this-is-for) · [Install](#install) · [Usage](#usage) · [Crisp Labs](#crisp-labs) · [Contributing](CONTRIBUTING.md)
 
 </div>
 
@@ -20,7 +22,7 @@ is spent on judgement instead of housekeeping.
 
 ## Why this exists
 
-Multi-agent projects do not usually fail because the models are weak. They fail in six
+Multi-agent projects do not usually fail because the models are weak. They fail in seven
 predictable ways, and each one has a skill here that was written *after* it happened, not
 before.
 
@@ -96,6 +98,11 @@ Full analysis and the symptom-to-skill mapping: [`docs/background.md`](docs/back
 | **[crisp-team-process-improve](skills/crisp-team-process-improve/)** | Where is the process rotting? Reads work records against role definitions and proposes actions with an owner and a close condition |
 | **[crisp-team-execution-review](skills/crisp-team-execution-review/)** | Did we actually execute the plan — and why did it go that way? Six scored dimensions from artefacts, then an attribution of the deviation to a cause (optimistic plan, unexecutable criteria, execution capability, unbounded divergence, external gate) with six tests that separate them, and `cannot attribute` when the record cannot. Delivered as a finished document: verdict, attribution and optimisation summary on page one |
 
+**Layers answer "what is being lost". They do not answer "when do I reach for this".**
+That second question — which skill belongs at which moment of a real delivery cycle, what
+breaks if you skip it, and a reverse index from symptom to skill — is
+[`docs/flow.md`](docs/flow.md). It is the one page to keep open while you work.
+
 ## Who this is for
 
 | If this is you | Why it fits |
@@ -113,7 +120,7 @@ And the honest counterpart:
 | If this is you | Why it will not help |
 |---|---|
 | One session finishes the job | The overhead is larger than the work. |
-| You need a demo by Friday | Adoption is deliberately staged over weeks; installing all ten at once produces nothing. |
+| You need a demo by Friday | Adoption is deliberately staged over weeks; installing all eleven at once produces nothing. |
 | You will not maintain written artifacts | The whole library is those artifacts. |
 | You want AI to make the judgement calls | It does not, by design. It takes over the bookkeeping so a human can keep the judgement. |
 | You are looking for a stronger prompt | This is not a prompt pack. Prompts are tuned to a model; artifacts are tuned to a process. |
@@ -182,8 +189,8 @@ Monthly    team-org-review        → is the chart still the one we designed
 
 ```text
 skills/            the eleven skills, each self-contained
-docs/              background, intent, architecture, getting started
-scripts/           validate-skills.py — frontmatter + language + link gate
+docs/              background, intent, architecture, flow, getting started
+scripts/           validate-skills.py — frontmatter, structure, links, leak gate
 .github/           issue templates, CI that runs the validator
 ```
 

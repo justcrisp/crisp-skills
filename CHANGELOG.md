@@ -53,6 +53,18 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning:
 - **A seventh failure mode in `docs/background.md`**: *"Done" is a claim* — the failure
   that only becomes visible once the other six are survivable. An item reported merged,
   whose only commits on the base branch were the acceptance report and a handover note.
+- **`docs/flow.md` — where each skill lands in a delivery cycle.** The layer model in
+  `architecture.md` answers *what kind of thing is lost*; it does not answer *when do I
+  reach for this*, and a library indexed only by layer is a library you consult after the
+  fact. Seven stages (inherit → define → design → build → verify → review, with hand-over
+  drawn on the arrows rather than as a stage, and a parallel lane for user feedback), each
+  carrying **the failure it prevents** rather than a description of what the skill does.
+  Includes a reverse index from symptom to skill, and the adoption order by cost of failure.
+- **`README.zh-CN.md` — a Simplified Chinese README**, with a language switcher in both
+  READMEs. Skill names, field names and paths are left in English on purpose: they are
+  identifiers, not prose. The translation states its precedence — where the two disagree,
+  the English README wins — because a translated document that claims equal authority is
+  two documents that will drift.
 
 ### Changed
 
@@ -76,6 +88,16 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning:
   loosely than its consumer certifies exactly the files the consumer rejects. Added
   `check_yaml_safety`, which rejects an unquoted `: `, a trailing `:`, or an unquoted ` #`
   in any frontmatter value, and verified it fails on the old text before it passed on the new.
+- **The skill count said "ten" in two places after the eleventh was added** —
+  `README.md` ("installing all ten at once") and `getting-started.md` ("start with two
+  skills, not ten", twice). Both now say eleven. The count appears in six places; the two
+  that were stale were the two phrased as prose rather than as a number, which is the usual
+  way a count drifts. The same drift left `README.md` claiming "six predictable ways" above
+  a table of seven failure modes; `docs/background.md` already said seven.
+- **`README.md` described `validate-skills.py` as a "frontmatter + language + link gate".**
+  There is no language check in the script, and there never was — it validates frontmatter,
+  structure, links, stdlib-only imports and leaked internals. Corrected rather than left as
+  a claim a reader could disprove in one `grep`.
 
 ## [1.0.0] — 2026-11-27
 
