@@ -60,11 +60,14 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning:
   drawn on the arrows rather than as a stage, and a parallel lane for user feedback), each
   carrying **the failure it prevents** rather than a description of what the skill does.
   Includes a reverse index from symptom to skill, and the adoption order by cost of failure.
-- **`README.zh-CN.md` — a Simplified Chinese README**, with a language switcher in both
-  READMEs. Skill names, field names and paths are left in English on purpose: they are
-  identifiers, not prose. The translation states its precedence — where the two disagree,
-  the English README wins — because a translated document that claims equal authority is
-  two documents that will drift.
+- **A Simplified Chinese section inside `README.md`**, not a separate `README.zh-CN.md`.
+  A second file is the conventional choice and it was the first one tried; it was reverted
+  because the switcher then *navigates away from the repository page*, which is the one
+  thing a language switcher should not do. An in-page anchor keeps the reader on the page
+  they arrived at. Skill names, field names and paths stay in English on purpose — they are
+  identifiers, not prose. The Chinese section states its precedence (where the two disagree,
+  the English text wins) and is one heading level below it, so the outline shows which text
+  is the translation.
 
 ### Changed
 

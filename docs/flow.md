@@ -57,7 +57,8 @@ form that can be cited.
 ## 3. Reverse index — start from the symptom
 
 Three tables in this repository index the same eleven skills from three different sides:
-by **intent** (`README.md` §Usage), by **stage** (§2 above), by **symptom** (below).
+by **intent** (`README.md` §Usage), by **stage** (§2 above, mirrored in condensed form on
+the README front page), by **symptom** (below).
 **None of them is authoritative** — the `SKILL.md` is. If an index and a skill disagree,
 the skill wins and the index is a bug.
 
