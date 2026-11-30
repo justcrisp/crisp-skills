@@ -60,14 +60,19 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning:
   drawn on the arrows rather than as a stage, and a parallel lane for user feedback), each
   carrying **the failure it prevents** rather than a description of what the skill does.
   Includes a reverse index from symptom to skill, and the adoption order by cost of failure.
-- **A Simplified Chinese section inside `README.md`**, not a separate `README.zh-CN.md`.
-  A second file is the conventional choice and it was the first one tried; it was reverted
-  because the switcher then *navigates away from the repository page*, which is the one
-  thing a language switcher should not do. An in-page anchor keeps the reader on the page
-  they arrived at. Skill names, field names and paths stay in English on purpose — they are
-  identifiers, not prose. The Chinese section states its precedence (where the two disagree,
-  the English text wins) and is one heading level below it, so the outline shows which text
-  is the translation.
+  The map and a condensed stage table also sit on the README front page — the diagram was
+  reachable only through a link at first, which meant the page everyone lands on showed no
+  picture at all. `docs/flow.md` keeps the detail and wins if the two disagree.
+- **`README.zh-CN.md` — a Simplified Chinese README**, with a switcher in both files.
+  Skill names, field names and paths stay in English on purpose: they are identifiers, not
+  prose. The translation declares its precedence — where the two disagree, the English
+  README wins — because a translated document that claims equal authority is two documents
+  that will drift.
+  Two shapes were tried. A single bilingual README was shipped first, with an in-page anchor
+  instead of a second file, on the theory that a language switcher should not navigate away
+  from the page you arrived at. It was reverted: a 500-line page that changes language
+  halfway down reads as two documents stapled together, which is a worse first impression
+  than one click. The navigation cost is the accepted price.
 
 ### Changed
 
